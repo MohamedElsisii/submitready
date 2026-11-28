@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use SubmitReady, please cite it as below."
+title: "SubmitReady"
+abstract: "A free, open-source Claude Code plugin that prepares a research manuscript for a journal without changing a word of it: journal finding, live author guidelines, reference checks against Crossref and PubMed, formatting, a submission package, and help with reviewer comments."
+type: software
+authors:
+  - family-names: Elsisi
+    given-names: Mohamed
+version: beta
+date-released: 2026-11-28
+doi: 10.5281/zenodo.24634818
+license: MIT
+repository-code: "https://github.com/MohamedElsisii/submitready"
+keywords:
+  - manuscript preparation
+  - journal submission
+  - reference checking
+  - academic publishing
+  - Claude Code

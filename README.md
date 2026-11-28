@@ -2,6 +2,8 @@
 
 <p align="center"><img src="assets/banner.png" width="720" alt="SubmitReady: your manuscript, ready to submit. Not a word changed."></p>
 
+<p align="center"><a href="https://doi.org/10.5281/zenodo.24634818"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24634818.svg" alt="DOI"></a></p>
+
 **Your manuscript, ready to submit. Not a single word of your science changed.**
 
 SubmitReady is a free, open-source Claude skill that prepares a research manuscript for a specific journal: it reads the journal's live author guidelines, checks and formats your references, prepares supplementary files, and hands you a submission package with a report proving that your text was not changed.
@@ -205,6 +207,14 @@ SubmitReady is in beta, so every report helps. Two ways, whichever is easier:
 - **LinkedIn:** comment on the post that announced the beta.
 
 Please never attach or paste your manuscript. Say what you ran, for which journal, and what looked wrong or confusing.
+
+## How to cite
+
+If SubmitReady helped your paper, please cite it:
+
+> Elsisi M (2026). SubmitReady (beta). Zenodo. [https://doi.org/10.5281/zenodo.24634818](https://doi.org/10.5281/zenodo.24634818)
+
+GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)) gives the same in APA and BibTeX.
 
 ## License
 
