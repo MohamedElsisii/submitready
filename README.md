@@ -1,8 +1,6 @@
-<p align="center"><img src="assets/banner.png" width="720" alt="SubmitReady: your manuscript, ready to submit. Not a word changed."></p>
-
-[![tests](https://github.com/MohamedElsisii/submitready/actions/workflows/tests.yml/badge.svg)](https://github.com/MohamedElsisii/submitready/actions/workflows/tests.yml)
-
 # SubmitReady
+
+<p align="center"><img src="assets/banner.png" width="720" alt="SubmitReady: your manuscript, ready to submit. Not a word changed."></p>
 
 **Your manuscript, ready to submit. Not a single word of your science changed.**
 
