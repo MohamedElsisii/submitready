@@ -680,14 +680,14 @@ def run(manuscript: Path, lock_path: Path, req_path: Path, out: Path, figures: P
         summary += ["## Done automatically", ""] + [f"- {d}" for d in done] + [""]
     if checks:
         summary += [f"## Check yourself ({len(checks)})", ""] + [f"- [ ] {c}" for c in checks] + [""]
-    summary += ["## In this folder", "",
-                (f"- `manuscript/`: the LaTeX source to upload (main file `{manuscript.name}`)" if is_tex
-                 else f"- `{manuscript.name}`: the manuscript to upload"),
-                "- `submission_form.md`: title, abstract, keywords, statements and counts, copied word for word "
-                "to paste into the journal's website" if has_form else "",
-                "- `figures/`: figure files" if rows else "",
-                "- `supplementary/`: supplementary files" if supp_files else "",
-                "- `reports/`: change report, journal checklist, references, figures, cross-references", ""]
+    listing = [(f"- `manuscript/`: the LaTeX source to upload (main file `{manuscript.name}`)" if is_tex
+                else f"- `{manuscript.name}`: the manuscript to upload"),
+               "- `submission_form.md`: title, abstract, keywords, statements and counts, copied word for word "
+               "to paste into the journal's website" if has_form else "",
+               "- `figures/`: figure files" if rows else "",
+               "- `supplementary/`: supplementary files" if supp_files else "",
+               "- `reports/`: change report, journal checklist, references, figures, cross-references"]
+    summary += ["## In this folder", ""] + [x for x in listing if x] + [""]
     (out / "SUMMARY.md").write_text("\n".join(s for s in summary if s is not None), encoding="utf-8")
     return {"verdict": verdict, "blocking": blocking, "checks": checks, "done": done, "lock": lv["status"]}
 

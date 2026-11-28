@@ -8,7 +8,7 @@
 
 SubmitReady is a free, open-source Claude skill that prepares a research manuscript for a specific journal: it reads the journal's live author guidelines, checks and formats your references, prepares supplementary files, and hands you a submission package with a report proving that your text was not changed.
 
-> Status: beta. Every command has been run on real material: 3 published manuscripts (Epigenomics, JBSD, Stress Biology), 47 Word files with live EndNote, Zotero and Mendeley citations, 10 LaTeX papers, 5 real decision letters (4 with the authors' replies), 3 before-and-after revisions, and 1,512 test files built from 36 open-access papers. Bugs found in those runs are fixed and covered by tests. Please report anything odd as a GitHub issue.
+> **Beta.** Every command has been run on real material: 3 published manuscripts (Epigenomics, JBSD, Stress Biology), 47 Word files with live EndNote, Zotero and Mendeley citations, 10 LaTeX papers, 5 real decision letters (4 with the authors' replies), 3 before-and-after revisions, and 1,512 test files built from 36 open-access papers. Bugs found in those runs are fixed and covered by tests. Please tell us what you find (see [Feedback](#feedback)).
 
 ## Why
 
@@ -16,7 +16,11 @@ Preparing one manuscript for one journal takes days, and every rejection restart
 
 ## See it on a real paper
 
-We ran SubmitReady on a published, peer-reviewed review with 296 references: Elsisi et al. (2024), *Stress Biology* 4:31, [doi:10.1007/s44154-024-00160-2](https://doi.org/10.1007/s44154-024-00160-2). The article is open access under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its first author is SubmitReady's maintainer.
+We ran SubmitReady on a published, peer-reviewed review with 296 references:
+
+> Elsisi M, Elshiekh M, Sabry N, Aziz M, Attia K, Islam F, Chen J, Abdelrahman M (2024). The genetic orchestra of salicylic acid in plant resilience to climate change induced abiotic stress: critical review. *Stress Biology* 4:31. [https://doi.org/10.1007/s44154-024-00160-2](https://doi.org/10.1007/s44154-024-00160-2)
+
+The article is open access under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its first author is SubmitReady's maintainer.
 
 The online reference check took under two minutes and matched 289 of 296 references in Crossref. It found problems that passed peer review and copyediting:
 
@@ -85,20 +89,42 @@ No need to risk your own paper. After installing:
 
 Then try your own manuscript the same way. Your original file is never changed: SubmitReady works on copies.
 
+## What a result looks like
+
+The start of `SUMMARY.md` for the sample manuscript prepared for PLOS ONE (shortened):
+
+```
+# SubmitReady: NOT READY
+
+- Text lock: 335 of 335 sentences unchanged
+- Journal rules: 13 pass, 4 to fix, 6 to check yourself
+- References: 41 checked, 0 errors, 22 warnings
+
+## Your to-do (5 must fix before submitting)
+
+### In Word (your manuscript)
+- [ ] Figure captions go right after the paragraph where the figure is first cited
+      (found: 7 figure captions at the end)
+      Where: Now at the end: Figure 1, Figure 2, ... Figure 7
+      Guideline: "Figure captions must be inserted in the text of the manuscript"
+- [ ] Supporting information is labeled like "S1 Table" (found: Table S1)
+      Where: 17 mentions in the text and captions
+```
+
+Every item says what was found, where to look, and the guideline's own words. The full package also has the journal checklist, the reference report, the change report and `submission_form.md`.
+
 ## Commands
 
-| Command | What it does | Version |
-| --- | --- | --- |
-| `/submitready:find <paper>` | **No journal yet? Start here.** Finds journals that publish papers like yours, filtered your way (open access, subscription or hybrid, fee limit, MEDLINE), with fit quotes, review times and fees; then prepares the one you pick | v1 |
-| `/submitready:next <paper>` | After a rejection: the next journal on your list, refreshed, then prepared once you say yes | v1 |
-| `/submitready:submit <paper> <journal>` | **Journal already chosen? Start here.** Does everything below in one go and gives you one to-do list and a copy-paste sheet for the journal website | v1 |
-| `/submitready:lock` | Fingerprints your manuscript and proves later that nothing changed | v1 |
-| `/submitready:prepare <journal>` | Reads the journal's live guidelines, builds a checklist, formats your files | v1 |
-| `/submitready:refs` | Verifies every reference against Crossref and PubMed, flags problems, tells you which style to pick | v1 |
-| `/submitready:check` | Final pre-submission audit | v1 |
-| `/supp` | Numbers, checks and packages supplementary material | v2 |
-| `/cover` | Drafts a cover letter for your approval | v2 |
-| `/submitready:revise <letter>` | After a revise decision: splits the decision letter into numbered comments, word for word, and makes a response table with empty Response and Where changed columns for you to fill. Shows which paragraphs you changed and which comments still need an answer, also in a response letter written in your own layout. It never writes a response for you | v1 |
+| Command | What it does |
+| --- | --- |
+| `/submitready:find <paper>` | **No journal yet? Start here.** Finds journals that publish papers like yours, filtered your way (open access, subscription or hybrid, fee limit, MEDLINE), with fit quotes, review times and fees; then prepares the one you pick |
+| `/submitready:next <paper>` | After a rejection: the next journal on your list, refreshed, then prepared once you say yes |
+| `/submitready:submit <paper> <journal>` | **Journal already chosen? Start here.** Does everything below in one go and gives you one to-do list and a copy-paste sheet for the journal website |
+| `/submitready:lock` | Fingerprints your manuscript and proves later that nothing changed |
+| `/submitready:prepare <journal>` | Reads the journal's live guidelines, builds a checklist, formats your files |
+| `/submitready:refs` | Verifies every reference against Crossref and PubMed, flags problems, tells you which style to pick |
+| `/submitready:check` | Final pre-submission audit |
+| `/submitready:revise <letter>` | After a revise decision: splits the decision letter into numbered comments, word for word, and makes a response table with empty Response and Where changed columns for you to fill. Shows which paragraphs you changed and which comments still need an answer, also in a response letter written in your own layout. It never writes a response for you |
 
 ## Journals
 
@@ -143,7 +169,7 @@ Journals change their rules. Every saved rule quotes its guideline page and says
 
 Adding a journal or a family is a good first contribution. Copy `journals/_TEMPLATE.yaml` and quote the guidelines page for each rule.
 
-## Supported inputs (v1)
+## Supported inputs
 
 - Manuscripts: Word (.docx) and LaTeX
 - Live citations from **Mendeley Cite, Zotero and EndNote** stay live. SubmitReady reads the reference data inside them and tells you the exact buttons for your tool (for example Document Preferences in Zotero, the Style list in EndNote)
@@ -172,6 +198,15 @@ SubmitReady's scripts run on your computer and never change your original file. 
 ## Contributing
 
 Journal profiles are community-contributed. See [CONTRIBUTING.md](CONTRIBUTING.md) and open an "Add my journal" issue.
+
+## Feedback
+
+SubmitReady is in beta, so every report helps. Two ways, whichever is easier:
+
+- **GitHub:** [open an issue](https://github.com/MohamedElsisii/submitready/issues/new/choose). There are short forms for beta feedback, bugs and journal requests.
+- **LinkedIn:** comment on the post that announced the beta.
+
+Please never attach or paste your manuscript. Say what you ran, for which journal, and what looked wrong or confusing.
 
 ## License
 

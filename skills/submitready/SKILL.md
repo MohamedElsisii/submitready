@@ -19,7 +19,7 @@ Also: **SubmitReady is free to run.** Never use a paid tool (a scraping connecto
 
 ## Before starting
 
-- Check the Python packages once: `python -c "import docx, lxml, PIL, requests, yaml"`. If that fails, try the same with `python3`, then `py -3` on Windows; use the first one that has them for every command (the commands below say `python`). Only if none has them, stop and ask the user before installing anything, even in auto mode. Say which Python will get the packages (`python -c "import sys; print(sys.executable)"`). Then run `python -m pip install -r "${CLAUDE_PLUGIN_ROOT}/requirements.txt"`.
+- Check the Python packages once: `python "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py"`. If it does not say OK, try the same with `python3`, then `py -3` on Windows; use the first one that says OK for every command (the commands below say `python`). If none does, show the user what doctor.py printed, including its fix command. Only if none has them, stop and ask the user before installing anything, even in auto mode. Say which Python will get the packages (`python -c "import sys; print(sys.executable)"`). Then run `python -m pip install -r "${CLAUDE_PLUGIN_ROOT}/requirements.txt"`.
 - Work on a copy of the user's files. Never modify the originals.
 - If the .docx has tracked changes or comments, stop and list them. The user resolves them and reruns.
 - If citations come from Mendeley Cite, Zotero or EndNote, keep them live.
