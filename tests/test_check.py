@@ -166,3 +166,11 @@ def test_low_dpi_says_how_wide_it_prints(tmp_path):
     assert "print sharp only up to 108 mm wide at 300 dpi" in small and "needs 2055 px" in small
     big = next(b for b in r["blocking"] if "Figure_2" in b)
     assert "enough for 339 mm at 300 dpi" in big and "without resampling" in big
+
+
+def test_long_windows_paths_get_the_extended_form():
+    deep = "C:\\Users\\Someone\\AppData\\Roaming\\Claude\\local-agent-mode-sessions\\" + "a" * 160
+    assert check.long_form(deep) == "\\\\?\\" + deep
+    assert check.long_form("\\\\server\\share\\" + "b" * 200).startswith("\\\\?\\UNC\\server\\share\\")
+    assert check.long_form("C:\\Users\\me\\paper") == "C:\\Users\\me\\paper"     # short: unchanged
+    assert check.long_form("\\\\?\\" + deep) == "\\\\?\\" + deep                  # already long form

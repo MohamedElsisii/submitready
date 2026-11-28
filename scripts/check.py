@@ -44,6 +44,26 @@ REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 # ---------------------------------------------------------------- figures
 
+WIN_PATH_LIMIT = 240  # Windows' classic MAX_PATH is 260; leave room for the file names inside the package
+
+
+def win_long(p: Path | None) -> Path | None:
+    """On Windows, give a long path the extended-length form (\\\\?\\C:\\...) so files deep inside it can
+    still be written. Some session folders in the Claude app are long enough to break the package
+    otherwise. Other systems, and short paths, are returned as they are."""
+    if p is None or sys.platform != "win32":
+        return p
+    s = long_form(str(Path(p).resolve()))
+    return Path(s)
+
+
+def long_form(s: str) -> str:
+    """C:\\long\\path -> \\\\?\\C:\\long\\path; \\\\server\\share -> \\\\?\\UNC\\server\\share; short paths unchanged."""
+    if s.startswith("\\\\?\\") or len(s) < WIN_PATH_LIMIT - 60:
+        return s
+    return "\\\\?\\UNC\\" + s[2:] if s.startswith("\\\\") else "\\\\?\\" + s
+
+
 def _copy(src: Path, dst: Path) -> None:
     """Copy a file, skipping it when source and destination are the same file (input already in the package)."""
     src, dst = Path(src), Path(dst)
@@ -440,6 +460,9 @@ TEX_BUILD = {".aux", ".log", ".out", ".toc", ".bbl", ".blg", ".synctex.gz", ".fl
 def run(manuscript: Path, lock_path: Path, req_path: Path, out: Path, figures: Path | None = None,
         supp: Path | None = None, library: Path | None = None, online: bool = False, email: str = "",
         approved: Path | None = None, original: Path | None = None) -> dict:
+    manuscript, lock_path, req_path, out = (win_long(Path(x)) for x in (manuscript, lock_path, req_path, out))
+    figures, supp, library, approved, original = (win_long(Path(x)) if x else None
+                                                  for x in (figures, supp, library, approved, original))
     out.mkdir(parents=True, exist_ok=True)
     rep = out / "reports"
     rep.mkdir(exist_ok=True)
